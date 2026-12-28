@@ -5,6 +5,7 @@ namespace Nettrine\Fixtures\Loader;
 use Doctrine\Common\DataFixtures\FixtureInterface;
 use Doctrine\Common\DataFixtures\Loader;
 use Nette\DI\Container;
+use Nettrine\Fixtures\Exceptions\LogicalException;
 use Nettrine\Fixtures\Fixture\ContainerAwareInterface;
 
 class FixturesLoader extends Loader
@@ -58,6 +59,28 @@ class FixturesLoader extends Loader
 	public function getPaths(): array
 	{
 		return $this->paths;
+	}
+
+	protected function createFixture(string $class): FixtureInterface
+	{
+		if (!class_exists($class)) {
+			throw new LogicalException(sprintf('Fixture class "%s" does not exist', $class));
+		}
+
+		// Prefer fixture registered as service
+		foreach ($this->container->findByType($class) as $name) {
+			$fixture = $this->container->getService($name);
+
+			if ($fixture instanceof FixtureInterface && $fixture::class === $class) {
+				return $fixture;
+			}
+		}
+
+		$fixture = $this->container->createInstance($class);
+		assert($fixture instanceof FixtureInterface);
+		$this->container->callInjects($fixture);
+
+		return $fixture;
 	}
 
 }
