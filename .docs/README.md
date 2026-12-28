@@ -62,6 +62,9 @@ bin/console doctrine:fixtures:load
 bin/console doctrine:fixtures:load --fixtures=db/fixtures/development
 ```
 
+> [!NOTE]
+> The `--fixtures` option replaces the configured `paths`. Fixtures registered as [services](#services) are always loaded.
+
 By default, the fixtures are appended to the database. If you want to delete all data before loading fixtures, use `--purge` option.
 
 ```sh
