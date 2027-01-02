@@ -2,7 +2,7 @@
 
 <p align=center>
   <a href="https://github.com/contributte/doctrine-fixtures/actions"><img src="https://badgen.net/github/checks/nettrine/fixtures/master?cache=300"></a>
-  <a href="https://coveralls.io/r/nettrine/fixtures"><img src="https://badgen.net/coveralls/c/github/nettrine/fixtures?cache=300"></a>
+  <a href="https://codecov.io/gh/contributte/doctrine-fixtures"><img src="https://badgen.net/codecov/c/github/contributte/doctrine-fixtures"></a>
   <a href="https://packagist.org/packages/nettrine/fixtures"><img src="https://badgen.net/packagist/dm/nettrine/fixtures"></a>
   <a href="https://packagist.org/packages/nettrine/fixtures"><img src="https://badgen.net/packagist/v/nettrine/fixtures"></a>
 </p>
